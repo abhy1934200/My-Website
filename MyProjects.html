@@ -25,6 +25,7 @@
         flex-direction: column;
         padding-top: 40px;
         box-sizing: border-box;
+        overflow-y: auto;
     }
 
     nav a {
@@ -36,6 +37,7 @@
         margin: 5px 10px;
         border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
         transition: all 0.2s ease;
+        display: block;
     }
 
     nav a:hover {
@@ -43,6 +45,36 @@
         text-shadow: 2px 0px 0px rgba(204, 204, 204, 0.67);
         padding-left: 28px;
         border-bottom: 2px dotted antiquewhite;
+    }
+
+    /* Dropdown Subtabs Container */
+    .dropdown {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .subtabs {
+        display: none;
+        flex-direction: column;
+        background-color: #162032;
+        margin: 0 10px 5px 10px;
+        border-left: 2px dotted antiquewhite;
+    }
+
+    /* Reveal subtabs on hover */
+    .dropdown:hover .subtabs {
+        display: flex;
+    }
+
+    .subtabs a {
+        font-size: 14px;
+        padding: 10px 15px;
+        margin: 0;
+        border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    }
+
+    .subtabs a:hover {
+        padding-left: 22px;
     }
 
     h1 {
@@ -67,19 +99,18 @@
         background-repeat: repeat;
     }
 
-    /* Project Grid Layout */
-    .projects-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 25px;
+    /* Individual Project Tab Container */
+    .project-tab {
+        display: none;
+        background-color: #0f172a;
+        border: 4px groove black;
+        padding: 25px;
+        border-radius: 8px;
+        width: fit-content;
         margin-top: 20px;
     }
 
-    .project-card {
-        background-color: #0f172a;
-        border: 4px groove black;
-        padding: 20px;
-        border-radius: 8px;
+    .project-tab.active {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -88,7 +119,7 @@
     .project-link {
         color: #38bdf8;
         text-decoration: none;
-        margin-top: 10px;
+        margin-top: 12px;
         font-family: sans-serif;
         font-size: 14px;
     }
@@ -102,63 +133,95 @@
 <body class="chess-wallpaper">
     <nav>
         <a href="index.html">♔ Home</a>
-        <a href="MyProjects.html">♞ My Projects</a>
+        
+        <div class="dropdown">
+            <a href="MyProjects.html">♞ My Projects ▾</a>
+            <div class="subtabs">
+                <a href="#scratch">Scratch Project</a>
+                <a href="#app1">App Lab 1</a>
+                <a href="#app2">App Lab 2</a>
+                <a href="#app3">App Lab 3</a>
+                <a href="#app4">App Lab 4</a>
+                <a href="#app5">App Lab 5</a>
+                <a href="#app6">App Lab 6</a>
+                <a href="#canva">Canva Design</a>
+            </div>
+        </div>
+
         <a href="index.html#about">♜ About Me</a>
     </nav>
 
     <main id="projects">
         <h1>My Projects</h1>
-        
-        <div class="projects-grid">
-            <!-- Scratch Project -->
-            <div class="project-card">
-                <h3>Scratch Project</h3>
-                <iframe src="https://scratch.mit.edu/projects/1368634409/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
-            </div>
 
-            <!-- Code.org Project 1 -->
-            <div class="project-card">
-                <h3>App Lab Project 1</h3>
-                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/256b5627-e6df-4728-9c14-b9218abd1bdc/embed?nosource"></iframe>
-            </div>
+        <!-- Scratch Project -->
+        <div id="scratch" class="project-tab active">
+            <h3>Scratch Project</h3>
+            <iframe src="https://scratch.mit.edu/projects/1368634409/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+        </div>
 
-            <!-- Code.org Project 2 -->
-            <div class="project-card">
-                <h3>App Lab Project 2</h3>
-                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/7f0f0113-92d8-42ab-a8ea-92d5a9fbd078/embed?nosource"></iframe>
-            </div>
+        <!-- Code.org Project 1 -->
+        <div id="app1" class="project-tab">
+            <h3>App Lab Project 1</h3>
+            <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/256b5627-e6df-4728-9c14-b9218abd1bdc/embed?nosource"></iframe>
+        </div>
 
-            <!-- Code.org Project 3 -->
-            <div class="project-card">
-                <h3>App Lab Project 3</h3>
-                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/b70463f0-5d64-462e-a69a-abcdec123a37/embed?nosource"></iframe>
-            </div>
+        <!-- Code.org Project 2 -->
+        <div id="app2" class="project-tab">
+            <h3>App Lab Project 2</h3>
+            <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/7f0f0113-92d8-42ab-a8ea-92d5a9fbd078/embed?nosource"></iframe>
+        </div>
 
-            <!-- Code.org Project 4 -->
-            <div class="project-card">
-                <h3>App Lab Project 4</h3>
-                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/143731a4-b911-4683-96dc-e49791420e02/embed?nosource"></iframe>
-            </div>
+        <!-- Code.org Project 3 -->
+        <div id="app3" class="project-tab">
+            <h3>App Lab Project 3</h3>
+            <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/b70463f0-5d64-462e-a69a-abcdec123a37/embed?nosource"></iframe>
+        </div>
 
-            <!-- Code.org Project 5 -->
-            <div class="project-card">
-                <h3>App Lab Project 5</h3>
-                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/0e570cff-d0aa-4f7b-ad56-10c211ecda9f/embed?nosource"></iframe>
-            </div>
+        <!-- Code.org Project 4 -->
+        <div id="app4" class="project-tab">
+            <h3>App Lab Project 4</h3>
+            <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/143731a4-b911-4683-96dc-e49791420e02/embed?nosource"></iframe>
+        </div>
 
-            <!-- Original Code.org Project -->
-            <div class="project-card">
-                <h3>App Lab Project 6</h3>
-                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/OFTNO688-1OII-28Nq-I1Tb-jO6EjjF61Iz8/embed?nosource"></iframe>
-            </div>
+        <!-- Code.org Project 5 -->
+        <div id="app5" class="project-tab">
+            <h3>App Lab Project 5</h3>
+            <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/0e570cff-d0aa-4f7b-ad56-10c211ecda9f/embed?nosource"></iframe>
+        </div>
 
-            <!-- Canva Design -->
-            <div class="project-card">
-                <h3>Canva Design</h3>
-                <iframe loading="lazy" style="width: 485px; height: 402px; border: none;" src="https://www.canva.com/design/DAHTPqj7QhM/5HDYYP7YAb9quZV7S_WXqg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
-                <a class="project-link" href="https://www.canva.com/design/DAHTPqj7QhM/5HDYYP7YAb9quZV7S_WXqg/view" target="_blank">Open in Canva ↗</a>
-            </div>
+        <!-- Original Code.org Project -->
+        <div id="app6" class="project-tab">
+            <h3>App Lab Project 6</h3>
+            <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/OFTNO688-1OII-28Nq-I1Tb-jO6EjjF61Iz8/embed?nosource"></iframe>
+        </div>
+
+        <!-- Canva Design -->
+        <div id="canva" class="project-tab">
+            <h3>Canva Design</h3>
+            <iframe loading="lazy" style="width: 485px; height: 402px; border: none;" src="https://www.canva.com/design/DAHTPqj7QhM/5HDYYP7YAb9quZV7S_WXqg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+            <a class="project-link" href="https://www.canva.com/design/DAHTPqj7QhM/5HDYYP7YAb9quZV7S_WXqg/view" target="_blank">Open in Canva ↗</a>
         </div>
     </main>
+
+    <script>
+        function showProjectFromHash() {
+            // Get the #id from the URL, or default to 'scratch'
+            const targetId = window.location.hash.substring(1) || 'scratch';
+            const tabs = document.querySelectorAll('.project-tab');
+            
+            tabs.forEach(tab => {
+                if (tab.id === targetId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        }
+
+        // Run when the page loads and whenever a subtab link is clicked
+        window.addEventListener('DOMContentLoaded', showProjectFromHash);
+        window.addEventListener('hashchange', showProjectFromHash);
+    </script>
 </body>
 </html>
