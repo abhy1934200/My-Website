@@ -1,14 +1,13 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>index.html</title>
+<title>Abhay's Website</title>
 <link href="style.css" rel="stylesheet" type="text/css">
 <style>
     body {
         background-color: #1e293b;
         margin: 0;
-        /* Pushes main content to the right so the fixed navbar doesn't cover it */
         margin-left: 220px; 
         padding: 20px;
     }
@@ -20,12 +19,13 @@
         left: 0;
         width: 200px;
         height: 100vh;
-        background-color: #0f172a; /* Darker slate to complement #1e293b */
-        border-right: 4px groove black; /* Matches your image border style */
+        background-color: #0f172a;
+        border-right: 4px groove black;
         display: flex;
         flex-direction: column;
         padding-top: 40px;
         box-sizing: border-box;
+        overflow-y: auto;
     }
 
     nav a {
@@ -37,17 +37,48 @@
         margin: 5px 10px;
         border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
         transition: all 0.2s ease;
+        display: block;
     }
 
     nav a:hover {
         background-color: #1e293b;
         text-shadow: 2px 0px 0px rgba(204, 204, 204, 0.67);
-        padding-left: 28px; /* Slight slide effect on hover */
+        padding-left: 28px;
         border-bottom: 2px dotted antiquewhite;
     }
 
+    /* Dropdown Subtabs Container */
+    .dropdown {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .subtabs {
+        display: none;
+        flex-direction: column;
+        background-color: #162032;
+        margin: 0 10px 5px 10px;
+        border-left: 2px dotted antiquewhite;
+    }
+
+    /* Reveal subtabs on hover */
+    .dropdown:hover .subtabs {
+        display: flex;
+    }
+
+    .subtabs a {
+        font-size: 14px;
+        padding: 10px 15px;
+        margin: 0;
+        border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    }
+
+    .subtabs a:hover {
+        padding-left: 22px;
+    }
+
     h1 {
-        font-family: "Lucida Handwriting", "Lucida Handwriting", cursive;
+        font-family: "Lucida Handwriting", cursive;
         text-decoration-line: overline underline;
         text-decoration-style: dotted;
         text-decoration-color: black;
@@ -62,7 +93,8 @@
 
     img {
         border: 25px groove black;
-        width: 50px;
+        width: 40%;
+        height: auto;
     }
 
     img:hover {
@@ -80,15 +112,28 @@
 <body class="chess-wallpaper">
     <nav>
         <a href="index.html">♔ Home</a>
-        <a href="MyProjects.html">♞ My Projects</a>
+        
+        <div class="dropdown">
+            <a href="MyProjects.html">♞ My Projects ▾</a>
+            <div class="subtabs">
+                <a href="MyProjects.html#scratch">Scratch Project</a>
+                <a href="MyProjects.html#app1">App Lab 1</a>
+                <a href="MyProjects.html#app2">App Lab 2</a>
+                <a href="MyProjects.html#app3">App Lab 3</a>
+                <a href="MyProjects.html#app4">App Lab 4</a>
+                <a href="MyProjects.html#app5">App Lab 5</a>
+                <a href="MyProjects.html#app6">App Lab 6</a>
+                <a href="MyProjects.html#canva">Canva Design</a>
+            </div>
+        </div>
+
         <a href="#about">♜ About Me</a>
     </nav>
 
     <main id="home">
         <h1>Abhay's Website</h1>
-        <img src="https://cdn.newporthome.eu/media/90/c2/ed/1763738335/081c05e465804fb8a747ef8b360c60ab.jpg?ts=1772108987" style="width: 40%; height: auto;">
+        <img src="https://cdn.newporthome.eu/media/90/c2/ed/1763738335/081c05e465804fb8a747ef8b360c60ab.jpg?ts=1772108987" alt="Chess board">
         <h3>I love to play chess</h3>
     </main>
-
 </body>
 </html>
