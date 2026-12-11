@@ -4,19 +4,161 @@
 <meta charset="utf-8">
 <title>My Projects - Abhay's Website</title>
 <link href="style.css" rel="stylesheet" type="text/css">
+<style>
+    body {
+        background-color: #1e293b;
+        margin: 0;
+        margin-left: 220px; 
+        padding: 20px;
+    }
+
+    /* Fixed Vertical Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 100vh;
+        background-color: #0f172a;
+        border-right: 4px groove black;
+        display: flex;
+        flex-direction: column;
+        padding-top: 40px;
+        box-sizing: border-box;
+    }
+
+    nav a {
+        color: antiquewhite;
+        text-decoration: none;
+        font-family: "Lucida Handwriting", cursive;
+        font-size: 18px;
+        padding: 15px 20px;
+        margin: 5px 10px;
+        border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
+        transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+        background-color: #1e293b;
+        text-shadow: 2px 0px 0px rgba(204, 204, 204, 0.67);
+        padding-left: 28px;
+        border-bottom: 2px dotted antiquewhite;
+    }
+
+    h1 {
+        font-family: "Lucida Handwriting", cursive;
+        text-decoration-line: overline underline;
+        text-decoration-style: dotted;
+        text-decoration-color: black;
+        text-decoration-thickness: 3px;
+        text-shadow: 4px 0px 0px rgba(204,204,204,0.67);
+        color: antiquewhite;
+    }
+
+    h3 {
+        color: antiquewhite;
+        font-family: "Lucida Handwriting", cursive;
+        margin-top: 0;
+    }
+
+    .chess-wallpaper {
+        background-color: #1e293b;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><text x='15' y='40' font-size='30' fill='rgba(255,255,255,0.15)'>♞</text><text x='60' y='85' font-size='30' fill='rgba(255,255,255,0.15)'>♜</text></svg>");
+        background-repeat: repeat;
+    }
+
+    /* Project Grid Layout */
+    .projects-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 20px;
+    }
+
+    .project-card {
+        background-color: #0f172a;
+        border: 4px groove black;
+        padding: 20px;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-link {
+        color: #38bdf8;
+        text-decoration: none;
+        margin-top: 10px;
+        font-family: sans-serif;
+        font-size: 14px;
+    }
+
+    .project-link:hover {
+        text-decoration: underline;
+    }
+</style>
 </head>
 
 <body class="chess-wallpaper">
     <nav>
         <a href="index.html">♔ Home</a>
         <a href="MyProjects.html">♞ My Projects</a>
-        <a href="#about">♜ About Me</a>
+        <a href="index.html#about">♜ About Me</a>
     </nav>
 
-<main id="projects">
+    <main id="projects">
         <h1>My Projects</h1>
-        <h3>Code.org App Lab Project</h3>
-        <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/OFTNO688-1OII-28Nq-I1Tb-jO6EjjF61Iz8/embed?nosource"></iframe>
+        
+        <div class="projects-grid">
+            <!-- Scratch Project -->
+            <div class="project-card">
+                <h3>Scratch Project</h3>
+                <iframe src="https://scratch.mit.edu/projects/1368634409/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <!-- Code.org Project 1 -->
+            <div class="project-card">
+                <h3>App Lab Project 1</h3>
+                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/256b5627-e6df-4728-9c14-b9218abd1bdc/embed?nosource"></iframe>
+            </div>
+
+            <!-- Code.org Project 2 -->
+            <div class="project-card">
+                <h3>App Lab Project 2</h3>
+                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/7f0f0113-92d8-42ab-a8ea-92d5a9fbd078/embed?nosource"></iframe>
+            </div>
+
+            <!-- Code.org Project 3 -->
+            <div class="project-card">
+                <h3>App Lab Project 3</h3>
+                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/b70463f0-5d64-462e-a69a-abcdec123a37/embed?nosource"></iframe>
+            </div>
+
+            <!-- Code.org Project 4 -->
+            <div class="project-card">
+                <h3>App Lab Project 4</h3>
+                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/143731a4-b911-4683-96dc-e49791420e02/embed?nosource"></iframe>
+            </div>
+
+            <!-- Code.org Project 5 -->
+            <div class="project-card">
+                <h3>App Lab Project 5</h3>
+                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/0e570cff-d0aa-4f7b-ad56-10c211ecda9f/embed?nosource"></iframe>
+            </div>
+
+            <!-- Original Code.org Project -->
+            <div class="project-card">
+                <h3>App Lab Project 6</h3>
+                <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/OFTNO688-1OII-28Nq-I1Tb-jO6EjjF61Iz8/embed?nosource"></iframe>
+            </div>
+
+            <!-- Canva Design -->
+            <div class="project-card">
+                <h3>Canva Design</h3>
+                <iframe loading="lazy" style="width: 485px; height: 402px; border: none;" src="https://www.canva.com/design/DAHTPqj7QhM/5HDYYP7YAb9quZV7S_WXqg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+                <a class="project-link" href="https://www.canva.com/design/DAHTPqj7QhM/5HDYYP7YAb9quZV7S_WXqg/view" target="_blank">Open in Canva ↗</a>
+            </div>
+        </div>
     </main>
 </body>
 </html>
