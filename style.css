@@ -21,15 +21,28 @@ body {
 
 /* Subtle Chess Wallpaper */
 .chess-wallpaper {
-    background-color: #1e293b;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><text x='20' y='50' font-size='30' fill='rgba(255,255,255,0.07)'>♔</text><text x='140' y='60' font-size='30' fill='rgba(255,255,255,0.07)'>♞</text><text x='75' y='130' font-size='30' fill='rgba(255,255,255,0.07)'>♕</text><text x='195' y='145' font-size='30' fill='rgba(255,255,255,0.07)'>♝</text><text x='25' y='210' font-size='30' fill='rgba(255,255,255,0.07)'>♜</text><text x='145' y='220' font-size='30' fill='rgba(255,255,255,0.07)'>♟</text></svg>");
-    background-repeat: repeat;
-    animation: driftPattern 50s linear infinite;
+    background-color: #162032;
+    background-image:
+        /* Layer 1: Foreground drifting chess pieces (All 6 pieces) */
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'><text x='25' y='55' font-size='32' fill='rgba(250,235,215,0.10)'>♔</text><text x='155' y='65' font-size='30' fill='rgba(250,235,215,0.08)'>♞</text><text x='85' y='140' font-size='32' fill='rgba(250,235,215,0.10)'>♕</text><text x='210' y='155' font-size='30' fill='rgba(250,235,215,0.08)'>♝</text><text x='30' y='225' font-size='30' fill='rgba(250,235,215,0.09)'>♜</text><text x='160' y='235' font-size='28' fill='rgba(250,235,215,0.08)'>♟</text></svg>"),
+        /* Layer 2: Distant depth layer (smaller, slower pieces) */
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><text x='40' y='45' font-size='18' fill='rgba(255,255,255,0.04)'>♝</text><text x='125' y='95' font-size='18' fill='rgba(255,255,255,0.04)'>♜</text><text x='30' y='145' font-size='18' fill='rgba(255,255,255,0.04)'>♞</text><text x='135' y='165' font-size='18' fill='rgba(255,255,255,0.04)'>♟</text></svg>"),
+        /* Layer 3: Subtle checkered chessboard pattern */
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><rect x='0' y='0' width='80' height='80' fill='rgba(15,23,42,0.35)'/><rect x='80' y='80' width='80' height='80' fill='rgba(15,23,42,0.35)'/></svg>"),
+        /* Layer 4: Ambient slate spotlight */
+        radial-gradient(circle at 60% 35%, #26354d 0%, #162032 70%, #0f172a 100%);
+    background-repeat: repeat, repeat, repeat, no-repeat;
+    background-attachment: scroll, scroll, fixed, fixed;
+    animation: parallaxChess 45s linear infinite;
 }
 
-@keyframes driftPattern {
-    0% { background-position: 0 0; }
-    100% { background-position: 240px 240px; }
+@keyframes parallaxChess {
+    0% {
+        background-position: 0px 0px, 0px 0px, 0px 0px, center;
+    }
+    100% {
+        background-position: 260px 260px, 180px -180px, 0px 0px, center;
+    }
 }
 
 /* Fixed Vertical Navbar */
