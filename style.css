@@ -30,20 +30,20 @@ main {
     width: 100%;
 }
 
-/* 6 Individual Mini-Chessboards (One Behind Each Piece) */
+/* Unified Checkerboard + All 6 Pieces Moving Together as One Board */
 .chess-wallpaper {
     background-color: #162032;
     background-image:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'><defs><g id='mini-board'><rect x='0' y='0' width='48' height='48' rx='4' fill='rgba(15,23,42,0.65)' stroke='rgba(250,235,215,0.18)' stroke-width='1.2'/><rect x='0' y='0' width='16' height='16' fill='rgba(250,235,215,0.09)'/><rect x='32' y='0' width='16' height='16' fill='rgba(250,235,215,0.09)'/><rect x='16' y='16' width='16' height='16' fill='rgba(250,235,215,0.09)'/><rect x='0' y='32' width='16' height='16' fill='rgba(250,235,215,0.09)'/><rect x='32' y='32' width='16' height='16' fill='rgba(250,235,215,0.09)'/></g></defs><g transform='translate(25, 25)'><use href='%23mini-board'/><text x='24' y='33' text-anchor='middle' font-size='26' fill='rgba(250,235,215,0.22)'>♔</text></g><g transform='translate(205, 40)'><use href='%23mini-board'/><text x='24' y='33' text-anchor='middle' font-size='26' fill='rgba(250,235,215,0.22)'>♞</text></g><g transform='translate(115, 145)'><use href='%23mini-board'/><text x='24' y='33' text-anchor='middle' font-size='26' fill='rgba(250,235,215,0.22)'>♕</text></g><g transform='translate(285, 165)'><use href='%23mini-board'/><text x='24' y='33' text-anchor='middle' font-size='26' fill='rgba(250,235,215,0.22)'>♝</text></g><g transform='translate(35, 265)'><use href='%23mini-board'/><text x='24' y='33' text-anchor='middle' font-size='26' fill='rgba(250,235,215,0.22)'>♜</text></g><g transform='translate(215, 280)'><use href='%23mini-board'/><text x='24' y='33' text-anchor='middle' font-size='26' fill='rgba(250,235,215,0.22)'>♟</text></g></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='270' viewBox='0 0 270 270'><rect x='0' y='0' width='90' height='90' fill='rgba(15,23,42,0.35)'/><rect x='180' y='0' width='90' height='90' fill='rgba(15,23,42,0.35)'/><rect x='90' y='90' width='90' height='90' fill='rgba(15,23,42,0.35)'/><rect x='0' y='180' width='90' height='90' fill='rgba(15,23,42,0.35)'/><rect x='180' y='180' width='90' height='90' fill='rgba(15,23,42,0.35)'/><text x='45' y='55' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.12)'>♔</text><text x='225' y='55' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.12)'>♞</text><text x='135' y='145' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.12)'>♕</text><text x='45' y='235' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.12)'>♝</text><text x='135' y='235' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.12)'>♜</text><text x='225' y='235' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.12)'>♟</text></svg>"),
         radial-gradient(circle at 55% 50%, #223047 0%, #162032 75%, #0f172a 100%);
     background-repeat: repeat, no-repeat;
     background-attachment: scroll, fixed;
-    animation: miniBoardsDrift 50s linear infinite;
+    animation: boardMove 45s linear infinite;
 }
 
-@keyframes miniBoardsDrift {
+@keyframes boardMove {
     0% { background-position: 0px 0px, center; }
-    100% { background-position: 360px 360px, center; }
+    100% { background-position: 270px 270px, center; }
 }
 
 /* Fixed Vertical Navbar */
