@@ -16,23 +16,32 @@ body {
     padding: 40px;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     overflow-x: hidden;
 }
 
-/* Clean, Uncluttered Chess Wallpaper (All 6 Pieces) */
+main {
+    width: 100%;
+    max-width: 860px;
+}
+
+/* Unified Checkerboard + Pieces (3x3 grid of 90px squares = 270px tile) */
 .chess-wallpaper {
     background-color: #162032;
     background-image:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'><text x='30' y='60' font-size='28' fill='rgba(250,235,215,0.08)'>♔</text><text x='170' y='75' font-size='28' fill='rgba(250,235,215,0.08)'>♞</text><text x='95' y='155' font-size='28' fill='rgba(250,235,215,0.08)'>♕</text><text x='225' y='170' font-size='28' fill='rgba(250,235,215,0.08)'>♝</text><text x='35' y='245' font-size='28' fill='rgba(250,235,215,0.08)'>♜</text><text x='175' y='255' font-size='28' fill='rgba(250,235,215,0.08)'>♟</text></svg>"),
-        radial-gradient(circle at 50% 30%, #233147 0%, #162032 75%, #0f172a 100%);
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='270' viewBox='0 0 270 270'><rect x='0' y='0' width='90' height='90' fill='rgba(15,23,42,0.32)'/><rect x='180' y='0' width='90' height='90' fill='rgba(15,23,42,0.32)'/><rect x='90' y='90' width='90' height='90' fill='rgba(15,23,42,0.32)'/><rect x='0' y='180' width='90' height='90' fill='rgba(15,23,42,0.32)'/><rect x='180' y='180' width='90' height='90' fill='rgba(15,23,42,0.32)'/><text x='45' y='55' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.10)'>♔</text><text x='225' y='55' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.10)'>♞</text><text x='135' y='145' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.10)'>♕</text><text x='45' y='235' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.10)'>♝</text><text x='135' y='235' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.10)'>♜</text><text x='225' y='235' text-anchor='middle' font-size='30' fill='rgba(250,235,215,0.10)'>♟</text></svg>"),
+        radial-gradient(circle at 50% 45%, #233147 0%, #162032 75%, #0f172a 100%);
     background-repeat: repeat, no-repeat;
     background-attachment: scroll, fixed;
-    animation: driftPattern 55s linear infinite;
+    animation: boardDrift 45s linear infinite;
 }
 
-@keyframes driftPattern {
+@keyframes boardDrift {
     0% { background-position: 0px 0px, center; }
-    100% { background-position: 280px 280px, center; }
+    100% { background-position: 270px 270px, center; }
 }
 
 /* Fixed Vertical Navbar */
@@ -150,14 +159,14 @@ p {
     font-size: 16px;
 }
 
-/* Main Content Cards (Centered in the main area) */
+/* Main Content Cards (Centered horizontally & vertically) */
 .card-section {
     background-color: #0f172a;
     border: 2px solid #334155;
     border-radius: 10px;
     padding: 32px;
-    margin: 0 auto 40px auto;
-    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
     animation: fadeSlideUp 0.5s ease-out forwards;
 }
 
@@ -207,8 +216,9 @@ p {
 
 /* Project Tabs & Switching Animation */
 #projects {
-    max-width: 860px;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .project-tab {
@@ -218,7 +228,7 @@ p {
     padding: 28px;
     border-radius: 10px;
     width: fit-content;
-    margin-top: 10px;
+    margin: 0 auto;
 }
 
 .project-tab.active {
