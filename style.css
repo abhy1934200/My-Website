@@ -12,19 +12,19 @@ body {
     background-color: #1e293b;
     color: #faebd7;
     margin: 0;
-    margin-left: 270px; /* Matches the wider 270px sidebar */
+    margin-left: 260px;
     padding: 40px;
-    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* Animated Chess Wallpaper */
+/* Subtle Chess Wallpaper */
 .chess-wallpaper {
     background-color: #1e293b;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><text x='15' y='45' font-size='32' fill='rgba(255,255,255,0.06)'>♞</text><text x='75' y='100' font-size='32' fill='rgba(255,255,255,0.06)'>♜</text></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><text x='15' y='45' font-size='32' fill='rgba(255,255,255,0.07)'>♞</text><text x='75' y='100' font-size='32' fill='rgba(255,255,255,0.07)'>♜</text></svg>");
     background-repeat: repeat;
-    animation: driftPattern 40s linear infinite;
+    animation: driftPattern 50s linear infinite;
 }
 
 @keyframes driftPattern {
@@ -32,17 +32,15 @@ body {
     100% { background-position: 240px 240px; }
 }
 
-/* Wider, Cleanly Formatted Vertical Navbar */
+/* Fixed Vertical Navbar */
 nav {
     position: fixed;
     top: 0;
     left: 0;
-    width: 270px;
+    width: 260px;
     height: 100vh;
-    background-color: #0b1120;
-    background: linear-gradient(180deg, #090d16 0%, #0f172a 100%);
-    border-right: 2px solid #fbbf24;
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+    background-color: #0f172a;
+    border-right: 2px solid #334155;
     display: block;
     padding: 35px 14px;
     overflow-y: auto;
@@ -59,20 +57,19 @@ nav > a,
     font-family: "Lucida Handwriting", cursive;
     font-size: 18px;
     line-height: 1.4;
-    white-space: nowrap; /* Prevents "My Projects ▾" from breaking onto 2 lines */
+    white-space: nowrap;
     padding: 14px 16px;
     margin-bottom: 8px;
-    border-radius: 8px;
+    border-radius: 6px;
     border-bottom: 1px dotted rgba(250, 235, 215, 0.25);
-    transition: all 0.25s ease;
+    transition: background-color 0.2s ease, padding-left 0.2s ease, border-color 0.2s ease;
 }
 
 nav > a:hover,
 .dropdown > a:hover {
-    background-color: rgba(251, 191, 36, 0.15);
-    color: #fbbf24;
+    background-color: #1e293b;
     padding-left: 24px;
-    border-bottom-color: #fbbf24;
+    border-bottom: 1px dotted #faebd7;
 }
 
 /* Dropdown Subtabs Container */
@@ -85,35 +82,31 @@ nav > a:hover,
 .subtabs {
     display: none;
     width: 100%;
-    background-color: #131c31;
-    border-left: 3px solid #fbbf24;
-    border-radius: 0 8px 8px 0;
+    background-color: #162032;
+    border-left: 2px dotted #faebd7;
     padding: 6px 0;
-    margin-top: -4px;
-    margin-bottom: 8px;
+    margin: 0 0 8px 8px;
 }
 
-/* Reveal Subtabs Smoothly on Hover */
 .dropdown:hover .subtabs {
     display: block;
-    animation: fadeSlideDown 0.25s ease-out forwards;
+    animation: fadeSlideDown 0.2s ease-out forwards;
 }
 
-/* Individual Subtab Items (Strictly One Per Line) */
+/* Individual Subtab Items */
 .subtabs a {
     display: block;
     width: 100%;
     color: #e2e8f0;
     text-decoration: none;
-    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     font-size: 15px;
-    font-weight: 500;
     line-height: 1.4;
     white-space: nowrap;
-    padding: 10px 20px;
+    padding: 9px 18px;
     margin: 0;
     border-bottom: 1px dotted rgba(255, 255, 255, 0.08);
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
 }
 
 .subtabs a:last-child {
@@ -121,61 +114,65 @@ nav > a:hover,
 }
 
 .subtabs a:hover {
-    background-color: rgba(251, 191, 36, 0.12);
-    color: #fbbf24;
-    padding-left: 28px;
+    background-color: #1e293b;
+    color: #faebd7;
+    padding-left: 26px;
 }
 
 /* Typography & Headers */
 h1 {
     font-family: "Lucida Handwriting", cursive;
-    font-size: 2.5rem;
+    font-size: 2.3rem;
     color: #faebd7;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid #fbbf24;
-    display: inline-block;
-    padding-bottom: 8px;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: rgba(250, 235, 215, 0.5);
+    text-underline-offset: 10px;
     margin-top: 0;
-    margin-bottom: 25px;
-    animation: fadeSlideDown 0.7s ease-out forwards;
+    margin-bottom: 28px;
+    animation: fadeSlideDown 0.5s ease-out forwards;
 }
 
 h3 {
-    color: #fbbf24;
+    color: #faebd7;
     font-family: "Lucida Handwriting", cursive;
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     margin-top: 0;
     margin-bottom: 16px;
 }
 
+p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
 /* Main Content Cards */
 .card-section {
-    background-color: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(250, 235, 215, 0.15);
-    border-radius: 16px;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 10px;
     padding: 30px;
     margin-bottom: 40px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    max-width: 900px;
-    animation: fadeSlideUp 0.8s ease-out forwards;
+    max-width: 880px;
+    animation: fadeSlideUp 0.5s ease-out forwards;
 }
 
 /* Chess Board Image */
 .hero-img {
     width: 100%;
-    max-width: 520px;
+    max-width: 480px;
     height: auto;
-    border-radius: 14px;
-    border: 3px solid #fbbf24;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    border-radius: 8px;
+    border: 3px solid #334155;
+    transition: transform 0.3s ease, border-color 0.3s ease;
     display: block;
     margin-bottom: 20px;
 }
 
 .hero-img:hover {
-    transform: scale(1.03);
-    box-shadow: 0 16px 35px rgba(251, 191, 36, 0.25);
+    transform: scale(1.02);
+    border-color: #faebd7;
 }
 
 /* Responsive Slideshow Container */
@@ -183,11 +180,10 @@ h3 {
     position: relative;
     width: 100%;
     padding-top: 56.25%;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
-    border: 2px solid rgba(250, 235, 215, 0.15);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    background-color: #090d16;
+    border: 2px solid #334155;
+    background-color: #162032;
 }
 
 .slideshow-wrapper iframe {
@@ -202,44 +198,44 @@ h3 {
 /* Project Tabs & Switching Animation */
 .project-tab {
     display: none;
-    background-color: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(250, 235, 215, 0.15);
-    padding: 30px;
-    border-radius: 16px;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    padding: 28px;
+    border-radius: 10px;
     width: fit-content;
     margin-top: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
 .project-tab.active {
     display: block;
     text-align: center;
-    animation: tabPopIn 0.45s ease-out forwards;
+    animation: tabPopIn 0.35s ease-out forwards;
 }
 
 .project-tab iframe {
     display: block;
     margin: 0 auto;
-    border-radius: 10px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
 }
 
-/* Styled Action Buttons */
+/* Clean Slate & Cream Action Buttons */
 .project-link {
     display: inline-block;
-    color: #0f172a;
-    background-color: #fbbf24;
-    font-weight: 600;
+    color: #faebd7;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    font-weight: 500;
     text-decoration: none;
     margin-top: 18px;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 10px 18px;
+    border-radius: 6px;
     font-size: 14px;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .project-link:hover {
-    background-color: #fcd34d;
+    background-color: #334155;
+    border-color: #faebd7;
     transform: translateY(-2px);
 }
 
@@ -247,7 +243,7 @@ h3 {
 @keyframes fadeSlideDown {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-8px);
     }
     to {
         opacity: 1;
@@ -258,7 +254,7 @@ h3 {
 @keyframes fadeSlideUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(14px);
     }
     to {
         opacity: 1;
@@ -269,7 +265,7 @@ h3 {
 @keyframes tabPopIn {
     from {
         opacity: 0;
-        transform: scale(0.96) translateY(10px);
+        transform: scale(0.98) translateY(8px);
     }
     to {
         opacity: 1;
