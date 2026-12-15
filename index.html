@@ -1,112 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Abhay's Website</title>
-<link href="style.css" rel="stylesheet" type="text/css">
-<style>
-    body {
-        background-color: #1e293b;
-        margin: 0;
-        margin-left: 220px; 
-        padding: 20px;
-    }
-
-    /* Fixed Vertical Navbar */
-    nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 200px;
-        height: 100vh;
-        background-color: #0f172a;
-        border-right: 4px groove black;
-        display: flex;
-        flex-direction: column;
-        padding-top: 40px;
-        box-sizing: border-box;
-        overflow-y: auto;
-    }
-
-    nav a {
-        color: antiquewhite;
-        text-decoration: none;
-        font-family: "Lucida Handwriting", cursive;
-        font-size: 18px;
-        padding: 15px 20px;
-        margin: 5px 10px;
-        border-bottom: 2px dotted rgba(255, 255, 255, 0.2);
-        transition: all 0.2s ease;
-        display: block;
-    }
-
-    nav a:hover {
-        background-color: #1e293b;
-        text-shadow: 2px 0px 0px rgba(204, 204, 204, 0.67);
-        padding-left: 28px;
-        border-bottom: 2px dotted antiquewhite;
-    }
-
-    /* Dropdown Subtabs Container */
-    .dropdown {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .subtabs {
-        display: none;
-        flex-direction: column;
-        background-color: #162032;
-        margin: 0 10px 5px 10px;
-        border-left: 2px dotted antiquewhite;
-    }
-
-    /* Reveal subtabs on hover */
-    .dropdown:hover .subtabs {
-        display: flex;
-    }
-
-    .subtabs a {
-        font-size: 14px;
-        padding: 10px 15px;
-        margin: 0;
-        border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
-    }
-
-    .subtabs a:hover {
-        padding-left: 22px;
-    }
-
-    h1 {
-        font-family: "Lucida Handwriting", cursive;
-        text-decoration-line: overline underline;
-        text-decoration-style: dotted;
-        text-decoration-color: black;
-        text-decoration-thickness: 3px;
-        text-shadow: 4px 0px 0px rgba(204,204,204,0.67);
-        color: antiquewhite;
-    }
-
-    h3 {
-        color: antiquewhite;
-    }
-
-    img {
-        border: 25px groove black;
-        width: 40%;
-        height: auto;
-    }
-
-    img:hover {
-        border: none;
-    }
-
-    .chess-wallpaper {
-        background-color: #1e293b;
-        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><text x='15' y='40' font-size='30' fill='rgba(255,255,255,0.15)'>♞</text><text x='60' y='85' font-size='30' fill='rgba(255,255,255,0.15)'>♜</text></svg>");
-        background-repeat: repeat;
-    }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhay's Website</title>
+    <link href="style.css" rel="stylesheet" type="text/css">
 </head>
 
 <body class="chess-wallpaper">
@@ -126,13 +24,16 @@
             </div>
         </div>
 
-        <a href="#about">♜ About Me</a>
+        <a href="AboutMe.html">♜ About Me</a>
     </nav>
 
-    <main id="home">
-        <h1>Abhay's Website</h1>
-        <img src="https://cdn.newporthome.eu/media/90/c2/ed/1763738335/081c05e465804fb8a747ef8b360c60ab.jpg?ts=1772108987" alt="Chess board">
-        <h3>I love to play chess</h3>
+    <main>
+        <section id="home" class="card-section">
+            <h1>Abhay's Website</h1>
+            <img class="hero-img" src="https://cdn.newporthome.eu/media/90/c2/ed/1763738335/081c05e465804fb8a747ef8b360c60ab.jpg?ts=1772108987" alt="Chess board">
+            <h3>I love to play chess ♟️</h3>
+            <p>Welcome to my corner of the web! Check out my coding projects or click on About Me in the sidebar to see my slideshow.</p>
+        </section>
     </main>
 </body>
 </html>
