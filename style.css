@@ -22,7 +22,7 @@ body {
 /* Subtle Chess Wallpaper */
 .chess-wallpaper {
     background-color: #1e293b;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><text x='15' y='45' font-size='32' fill='rgba(255,255,255,0.07)'>♞</text><text x='75' y='100' font-size='32' fill='rgba(255,255,255,0.07)'>♜</text></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><text x='20' y='50' font-size='30' fill='rgba(255,255,255,0.07)'>♔</text><text x='140' y='60' font-size='30' fill='rgba(255,255,255,0.07)'>♞</text><text x='75' y='130' font-size='30' fill='rgba(255,255,255,0.07)'>♕</text><text x='195' y='145' font-size='30' fill='rgba(255,255,255,0.07)'>♝</text><text x='25' y='210' font-size='30' fill='rgba(255,255,255,0.07)'>♜</text><text x='145' y='220' font-size='30' fill='rgba(255,255,255,0.07)'>♟</text></svg>");
     background-repeat: repeat;
     animation: driftPattern 50s linear infinite;
 }
