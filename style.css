@@ -163,6 +163,17 @@ main > * {
     }
 }
 
+/* Shake feedback when trying an illegal chess move */
+.bg-piece.invalid-move {
+    animation: invalidShake 0.28s ease-in-out;
+}
+
+@keyframes invalidShake {
+    0%, 100% { transform: translateX(0); color: rgba(250, 235, 215, 0.3); }
+    25% { transform: translateX(-8px); color: #f87171; }
+    75% { transform: translateX(8px); color: #f87171; }
+}
+
 /* Fixed Vertical Navbar */
 nav {
     position: fixed;
