@@ -4,7 +4,49 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Projects - Abhay's Website</title>
-    <link href="style.css?v=9" rel="stylesheet" type="text/css">
+    <link href="style.css?v=10" rel="stylesheet" type="text/css">
+    <style>
+        /* Force subtabs to work properly */
+        .project-tab {
+            display: none !important;
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            padding: 28px;
+            border-radius: 10px;
+            width: fit-content;
+            margin: 0 auto;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        .project-tab.active {
+            display: block !important;
+            text-align: center;
+        }
+        /* Keep sidebar links visible and styled */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background-color: #0f172a;
+            border-right: 2px solid #334155;
+            padding: 35px 14px;
+            z-index: 100;
+        }
+        nav a {
+            display: block;
+            color: #faebd7;
+            text-decoration: none;
+            padding: 12px 16px;
+        }
+        .subtabs {
+            display: none;
+            padding-left: 12px;
+        }
+        .dropdown:hover .subtabs {
+            display: block;
+        }
+    </style>
 </head>
 
 <body class="chess-wallpaper">
