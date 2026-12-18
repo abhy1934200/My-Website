@@ -1,19 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
     const SQUARE_SIZE = 80;
 
-    // Create the background container
+    // Outer clipped window
     const layer = document.createElement("div");
     layer.id = "chess-bg-layer";
+
+    // Inner sliding board holding both the squares and the pieces
+    const board = document.createElement("div");
+    board.id = "chess-sliding-board";
+    layer.appendChild(board);
     document.body.prepend(layer);
 
-    // The 6 pieces placed on starting dark squares (col, row)
+    // 6 pieces placed strictly on dark squares (col + row is odd for dark squares here)
     const initialPieces = [
-        { symbol: "♔", col: 1, row: 1 },
-        { symbol: "♕", col: 3, row: 5 },
-        { symbol: "♜", col: 6, row: 2 },
-        { symbol: "♝", col: 8, row: 4 },
-        { symbol: "♞", col: 2, row: 6 },
-        { symbol: "♟", col: 5, row: 1 }
+        { symbol: "♔", col: 2, row: 3 },
+        { symbol: "♕", col: 4, row: 5 },
+        { symbol: "♜", col: 7, row: 2 },
+        { symbol: "♝", col: 9, row: 4 },
+        { symbol: "♞", col: 3, row: 6 },
+        { symbol: "♟", col: 6, row: 3 }
     ];
 
     initialPieces.forEach(({ symbol, col, row }) => {
@@ -21,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
         piece.className = "bg-piece";
         piece.textContent = symbol;
 
-        // Place on grid
         piece.style.left = `${col * SQUARE_SIZE}px`;
         piece.style.top = `${row * SQUARE_SIZE}px`;
 
@@ -39,9 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.addEventListener("mousemove", (e) => {
             if (!isDragging) return;
-            const layerRect = layer.getBoundingClientRect();
-            const x = e.clientX - layerRect.left - offsetX;
-            const y = e.clientY - layerRect.top - offsetY;
+            const boardRect = board.getBoundingClientRect();
+            const x = e.clientX - boardRect.left - offsetX;
+            const y = e.clientY - boardRect.top - offsetY;
             piece.style.left = `${x}px`;
             piece.style.top = `${y}px`;
         });
@@ -51,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
             isDragging = false;
             piece.classList.remove("dragging");
 
-            // Snap to the nearest 80x80 square
+            // Snap squarely to the center of the nearest 80x80 square
             const currentLeft = parseFloat(piece.style.left);
             const currentTop = parseFloat(piece.style.top);
             const snappedX = Math.round(currentLeft / SQUARE_SIZE) * SQUARE_SIZE;
@@ -61,6 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
             piece.style.top = `${snappedY}px`;
         });
 
-        layer.appendChild(piece);
+        board.appendChild(piece);
     });
 });
