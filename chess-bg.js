@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     layer.appendChild(board);
     document.body.prepend(layer);
 
-    // 6 pieces placed strictly on dark squares (col + row is odd for dark squares here)
+    // 6 pieces placed strictly on dark squares
     const initialPieces = [
         { symbol: "♔", col: 2, row: 3 },
         { symbol: "♕", col: 4, row: 5 },
